@@ -927,6 +927,23 @@ document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDe
   background-clip: border-box !important;
 }
 </style>
+
+<style id="facade-hero-no-shadow-final">
+/* Definitively remove every reflection, shadow and glow from the hero title text. */
+.hero h1,
+.hero h1 *,
+.hero h1 *::before,
+.hero h1 *::after {
+  -webkit-box-reflect: none !important;
+  box-reflect: none !important;
+  text-shadow: none !important;
+  filter: none !important;
+  -webkit-filter: none !important;
+  box-shadow: none !important;
+  animation: none !important;
+  transition: none !important;
+}
+</style>
 </body></html>
 
 <style>
