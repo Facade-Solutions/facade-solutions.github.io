@@ -138,3 +138,11 @@
 .hero> .wrap>p:not(.hero-promise){max-width:800px;margin-left:auto!important;margin-right:auto!important}
 .hero .actions{justify-content:center!important}
 @media(max-width:760px){.hero .wrap{text-align:center!important}.hero-brandline .hero-façade{font-size:clamp(42px,12vw,62px)!important}.hero-brandline .hero-offer{font-size:clamp(23px,6vw,34px)!important;letter-spacing:-.5px!important}.hero-promise{font-size:18px!important;letter-spacing:1.8px!important}}
+
+/* Compact WhatsApp QR in the footer contact column */
+.footer a.footer-whatsapp{display:flex;align-items:center;gap:9px;width:max-content;max-width:100%;margin:10px 0;color:#e4f1ed;text-decoration:none}
+.footer-wa-icon{display:grid;place-items:center;flex:0 0 25px;width:25px;height:25px;border-radius:50%;background:#18a957;color:#fff}
+.footer-wa-icon svg{width:18px;height:18px}
+.footer-wa-qr{display:block;width:42px;height:42px;padding:2px;border-radius:4px;background:#fff;object-fit:contain}
+.footer-wa-label{font-size:11px;color:#c0d1d5}
+.footer a.footer-whatsapp:hover .footer-wa-label{color:#fff;text-decoration:underline}
