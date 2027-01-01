@@ -837,7 +837,7 @@ const facadeOriginalAttrs=[];
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
   acceptNode(node){
    if(!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-   if(node.parentElement&&node.parentElement.closest("script,style,noscript,svg,.brand-languages"))return NodeFilter.FILTER_REJECT;
+   if(node.parentElement&&node.parentElement.closest("script,style,noscript,svg,.brand-languages,#language"))return NodeFilter.FILTER_REJECT;
    return NodeFilter.FILTER_ACCEPT;
   }
  });
