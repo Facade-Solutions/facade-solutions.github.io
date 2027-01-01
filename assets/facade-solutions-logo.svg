@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100" role="img" aria-labelledby="title desc">
+<title id="title">Facade Solutions temporary logo</title><desc id="desc">Geometric glass facade mark with Facade Solutions lettering, designed as a replaceable placeholder.</desc>
+<rect width="240" height="100" rx="8" fill="#102b3a"/>
+<g fill="none" stroke="#d8edf0" stroke-width="3">
+<path d="M18 76V24h42v52M18 42h42M39 24v52M60 24l24 0v52H60zM84 42h-24"/>
+<path d="M92 76V24h22l20 52V24M114 48h20"/>
+</g>
+<path d="M154 24h4v52h-4z" fill="#ff6500"/>
+<text x="169" y="47" fill="#fff" font-family="Arial,sans-serif" font-size="13" font-weight="700" letter-spacing="1">FACADE</text>
+<text x="169" y="65" fill="#d8edf0" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing=".6">SOLUTIONS</text>
+</svg>
