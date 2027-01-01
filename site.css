@@ -172,3 +172,12 @@
 @media(max-width:1050px){.header-right{gap:8px}.header-logo-slot{flex-basis:62px;width:62px;height:38px}}
 @media(max-width:760px){.header-right{gap:6px}.header-logo-slot{position:static!important;flex-basis:54px;width:54px;height:34px;margin-left:2px}.header-inner{padding-right:0!important}}
 @media(max-width:360px){.header-logo-slot{flex-basis:46px;width:46px;height:30px}}
+
+
+/* Brand markers on the persistent WhatsApp and website QR codes */
+.quick-qr{position:relative}
+.quick-qr-badge{position:absolute;right:1px;bottom:1px;z-index:2;display:grid;place-items:center;width:22px;height:22px;border:2px solid #fff;border-radius:50%;box-shadow:0 1px 5px #102b3a55}
+.quick-qr-badge svg{display:block;width:14px;height:14px}
+.quick-qr-badge-wa{background:#18a957;color:#fff}
+.quick-qr-badge-web{background:#123b52;color:#fff}
+@media(max-width:760px){.quick-qr-badge{width:19px;height:19px;right:0;bottom:0}.quick-qr-badge svg{width:12px;height:12px}}
