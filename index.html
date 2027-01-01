@@ -837,13 +837,14 @@ const facadeOriginalAttrs=[];
  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{
   acceptNode(node){
    if(!node.nodeValue.trim())return NodeFilter.FILTER_REJECT;
-   if(node.parentElement&&node.parentElement.closest("script,style,noscript,svg"))return NodeFilter.FILTER_REJECT;
+   if(node.parentElement&&node.parentElement.closest("script,style,noscript,svg,.brand-languages"))return NodeFilter.FILTER_REJECT;
    return NodeFilter.FILTER_ACCEPT;
   }
  });
  let node;
  while((node=walker.nextNode()))facadeOriginalText.push({node,value:node.nodeValue});
  document.querySelectorAll("input[placeholder],textarea[placeholder],[aria-label],img[alt],iframe[title]").forEach(el=>{
+  if(el.closest(".brand-languages"))return;
   ["placeholder","aria-label","alt","title"].forEach(attr=>{
    if(el.hasAttribute(attr))facadeOriginalAttrs.push({el,attr,value:el.getAttribute(attr)});
   });
