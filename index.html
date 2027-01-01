@@ -1184,6 +1184,27 @@ document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDe
 .hero h1,.hero h1 *{-webkit-box-reflect:none!important;filter:none!important;text-shadow:none!important}
 .hero h1{overflow:visible}
 </style>
+
+<style id="facade-hero-title-finish">
+/* Clean finish for “Shaping spaces with glass.”: soft silver-blue lettering,
+   with all mirrored reflections and animated shine removed. */
+.hero h1[data-i="heroTitle"],
+.hero h1[data-i="heroTitle"] *,
+.hero h1[data-i="heroTitle"]::before,
+.hero h1[data-i="heroTitle"]::after {
+  color:#e5f1f4 !important;
+  -webkit-text-fill-color:#e5f1f4 !important;
+  background:none !important;
+  -webkit-background-clip:border-box !important;
+  background-clip:border-box !important;
+  -webkit-box-reflect:none !important;
+  box-reflect:none !important;
+  text-shadow:0 2px 12px rgba(0,0,0,.24) !important;
+  filter:none !important;
+  animation:none !important;
+}
+</style>
+
 </body></html>
 
 <style>
