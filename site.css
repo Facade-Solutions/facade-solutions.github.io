@@ -162,3 +162,13 @@
 @media(max-width:1050px){.header-inner{padding-right:78px}.header-logo-slot{width:66px;height:38px}}
 @media(max-width:760px){.header-inner{padding-right:0}.header-logo-slot{right:78px;top:13px;transform:none;width:76px;height:38px}}
 @media(max-width:360px){.header-logo-slot{right:70px;width:65px;height:34px}}
+
+
+/* Logo sits inline at the far right of the header, beside language controls */
+.header-inner{padding-right:0!important}
+.header-right{gap:12px;min-width:0}
+.header-logo-slot{position:static!important;right:auto!important;top:auto!important;transform:none!important;display:flex;align-items:center;justify-content:center;flex:0 0 72px;width:72px;height:42px;margin:0 0 0 2px;padding:2px;overflow:hidden;border:1px solid #dce5e5;border-radius:6px;background:#fff}
+.header-logo-slot img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:1050px){.header-right{gap:8px}.header-logo-slot{flex-basis:62px;width:62px;height:38px}}
+@media(max-width:760px){.header-right{gap:6px}.header-logo-slot{position:static!important;flex-basis:54px;width:54px;height:34px;margin-left:2px}.header-inner{padding-right:0!important}}
+@media(max-width:360px){.header-logo-slot{flex-basis:46px;width:46px;height:30px}}
