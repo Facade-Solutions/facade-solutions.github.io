@@ -823,39 +823,38 @@ const technicalTerms={
  ml:{"Curtain Wall":"കർട്ടൻ വാൾ","Unitised System":"യൂണിറ്റൈസ്ഡ് സിസ്റ്റം","Stick System":"സ്റ്റിക്ക് സിസ്റ്റം","Structural Glazing":"സ്ട്രക്ചറൽ ഗ്ലേസിംഗ്","Spider Glazing":"സ്പൈഡർ ഗ്ലേസിംഗ്","Glass":"ഗ്ലാസ്","Glazing":"ഗ്ലേസിംഗ്","Fabrication":"ഫാബ്രിക്കേഷൻ","Cladding":"ക്ലാഡിംഗ്","Rainscreen":"റെയിൻസ്ക്രീൻ","Skylight":"സ്കൈലൈറ്റ്","Louvers":"ലൂവേഴ്സ്","Sealant":"സീലന്റ്","Gasket":"ഗാസ്കറ്റ്","ACP":"എസിപി","HPL":"എച്ച്പിഎൽ","Honeycomb":"ഹണികോംബ്","Aluminium":"അലുമിനിയം","Facade":"ഫസാഡ്","Canopy":"കാനോപി","Glass Fin":"ഗ്ലാസ് ഫിൻ","Railing":"റെയിലിംഗ്"}
 };
 function applyTechnicalScript(value,lang){
- const terms=technicalTerms[lang];if(!terms)return value;
- return Object.keys(terms).sort((x,y)=>y.length-x.length).reduce((out,term)=>out.replace(new RegExp(term,"gi"),terms[term]),value);
+ const terms=technicalTerms[lang];
+ if(!terms)return value;
+ return Object.keys(terms).sort((a,b)=>b.length-a.length).reduce((out,term)=>{
+  const escaped=term.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+  return out.replace(new RegExp(escaped,"gi"),terms[term]);
+ },value);
 }
 function setLanguage(lang){
- const d=t[lang]||t.en,base=t.en;
- document.documentElement.lang=lang;
- /* Translate keyed content and every repeated leaf label already covered by the six-language dictionary. */
- document.querySelectorAll("[data-i]").forEach(el=>{const k=el.getAttribute("data-i");if(d[k])el.textContent=d[k]});
+ const selected=t[lang]?lang:"en",d=t[selected];
+ document.documentElement.lang=selected;
  const reverse=new Map();
- Object.keys(base).forEach(k=>{if(typeof base[k]==="string"&&d[k])reverse.set(base[k],d[k])});
- document.querySelectorAll("body *").forEach(el=>{
-   if(el.children.length!==0||el.closest("script,style"))return;
-   if(!el.hasAttribute("data-l10n-en"))el.setAttribute("data-l10n-en",el.textContent.trim());
-   const original=el.getAttribute("data-l10n-en");
-   if(reverse.has(original))el.textContent=reverse.get(original);
-   else if(lang==="en")el.textContent=original;
+ Object.keys(t.en).forEach(key=>{
+  if(typeof t.en[key]==="string"&&d[key])reverse.set(t.en[key],d[key]);
  });
-}")+"\\b","gi"),terms[term]),text);
-}
-function setLanguage(lang){
- const d=t[lang]||t.en,base=t.en;
- document.documentElement.lang=lang;
- document.querySelectorAll("[data-i]").forEach(el=>{const k=el.getAttribute("data-i");if(d[k])el.textContent=d[k]});
- const reverse=new Map();
- Object.keys(base).forEach(k=>{if(typeof base[k]==="string"&&d[k])reverse.set(base[k],d[k])});
  document.querySelectorAll("body *").forEach(el=>{
-   if(el.children.length!==0||el.closest("script,style"))return;
-   if(!el.hasAttribute("data-l10n-en"))el.setAttribute("data-l10n-en",el.textContent.trim());
-   const original=el.getAttribute("data-l10n-en");
-   if(reverse.has(original))el.textContent=reverse.get(original);
-   else if(lang==="en")el.textContent=original;
-   if(lang!=="en")el.textContent=applyTechnicalScript(el.textContent,lang);
+  if(el.children.length!==0||el.closest("script,style"))return;
+  if(!el.hasAttribute("data-l10n-en"))el.setAttribute("data-l10n-en",el.textContent);
+  const original=el.getAttribute("data-l10n-en");
+  let translated=reverse.has(original.trim())?reverse.get(original.trim()):original;
+  if(selected!=="en")translated=applyTechnicalScript(translated,selected);
+  el.textContent=translated;
  });
+ document.querySelectorAll("[data-i]").forEach(el=>{
+  const key=el.getAttribute("data-i");
+  if(d[key]&&el.children.length===0){
+   let translated=d[key];
+   if(selected!=="en")translated=applyTechnicalScript(translated,selected);
+   el.textContent=translated;
+  }
+ });
+ const languageControl=document.getElementById("language");
+ if(languageControl)languageControl.value=selected;
 }
 document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));document.querySelectorAll("[data-brand-lang]").forEach(b=>b.addEventListener("click",()=>{const lang=b.dataset.brandLang;document.getElementById("language").value=lang;setLanguage(lang)}));
 document.getElementById("year").textContent=new Date().getFullYear();
