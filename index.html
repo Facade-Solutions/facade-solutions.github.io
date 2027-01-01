@@ -641,6 +641,83 @@ header.nav .brand-languages button:active{
 }
 </style>
 
+
+<style id="visual-consultancy-tiles">
+/* Photo-led cards: retain readable text over architectural imagery */
+#consultancy-expertise .grid,#systems .grid,#approach .grid,#deliverables .grid{
+  gap:20px;
+}
+#consultancy-expertise .grid>.tile,#systems .grid>.tile,#approach .grid>.tile,#deliverables .grid>.tile{
+  --tile-image:none;
+  position:relative;isolation:isolate;overflow:hidden;min-height:218px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:25px 24px;border:1px solid rgba(255,255,255,.24);
+  border-radius:13px;color:#fff!important;
+  background-image:linear-gradient(180deg,rgba(7,24,38,.18) 0%,rgba(7,24,38,.78) 58%,rgba(7,24,38,.94) 100%),var(--tile-image);
+  background-size:cover;background-position:center;
+  box-shadow:0 10px 28px rgba(8,28,42,.13);
+  transition:transform .25s ease,box-shadow .25s ease;
+}
+#consultancy-expertise .grid>.tile:hover,#systems .grid>.tile:hover,#approach .grid>.tile:hover,#deliverables .grid>.tile:hover{
+  transform:translateY(-4px);box-shadow:0 16px 34px rgba(8,28,42,.2);
+}
+#consultancy-expertise .grid>.tile h3,#systems .grid>.tile h3,#approach .grid>.tile h3,#deliverables .grid>.tile h3{
+  position:relative;z-index:1;color:#fff!important;font-size:19px;line-height:1.3;
+  margin:7px 0 8px;text-shadow:0 2px 8px rgba(0,0,0,.35);
+}
+#consultancy-expertise .grid>.tile p,#systems .grid>.tile p,#approach .grid>.tile p,#deliverables .grid>.tile p{
+  position:relative;z-index:1;color:rgba(255,255,255,.96)!important;
+  font-size:14px;line-height:1.55;margin:0;max-width:48ch;
+  text-shadow:0 1px 5px rgba(0,0,0,.5);
+}
+#consultancy-expertise .grid>.tile .num{
+  position:relative;z-index:1;color:#fff!important;background:rgba(8,39,55,.72);
+  border:1px solid rgba(255,255,255,.32);border-radius:6px;
+  width:max-content;padding:5px 9px;font-weight:800;
+}
+@media(max-width:760px){
+ #consultancy-expertise .grid>.tile,#systems .grid>.tile,#approach .grid>.tile,#deliverables .grid>.tile{
+   min-height:205px;padding:21px;background-position:center;
+ }
+}
+
+#consultancy-expertise .grid>.tile:nth-child(1){--tile-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=82')}
+#consultancy-expertise .grid>.tile:nth-child(2){--tile-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=82')}
+#consultancy-expertise .grid>.tile:nth-child(3){--tile-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82')}
+#consultancy-expertise .grid>.tile:nth-child(4){--tile-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=82')}
+#consultancy-expertise .grid>.tile:nth-child(5){--tile-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=82')}
+#consultancy-expertise .grid>.tile:nth-child(6){--tile-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=82')}
+#consultancy-expertise .grid>.tile:nth-child(7){--tile-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=82')}
+#consultancy-expertise .grid>.tile:nth-child(8){--tile-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82')}
+#consultancy-expertise .grid>.tile:nth-child(9){--tile-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(1){--tile-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(2){--tile-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(3){--tile-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(4){--tile-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(5){--tile-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(6){--tile-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(7){--tile-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(8){--tile-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(9){--tile-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(10){--tile-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(11){--tile-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=82')}
+#systems .grid>.tile:nth-child(12){--tile-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82')}
+#approach .grid>.tile:nth-child(1){--tile-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=82')}
+#approach .grid>.tile:nth-child(2){--tile-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82')}
+#approach .grid>.tile:nth-child(3){--tile-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=82')}
+#approach .grid>.tile:nth-child(4){--tile-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=82')}
+#approach .grid>.tile:nth-child(5){--tile-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=82')}
+#approach .grid>.tile:nth-child(6){--tile-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=82')}
+#approach .grid>.tile:nth-child(7){--tile-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=82')}
+#approach .grid>.tile:nth-child(8){--tile-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=82')}
+#approach .grid>.tile:nth-child(9){--tile-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82')}
+#deliverables .grid>.tile:nth-child(1){--tile-image:url('https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1100&q=82')}
+#deliverables .grid>.tile:nth-child(2){--tile-image:url('https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1100&q=82')}
+#deliverables .grid>.tile:nth-child(3){--tile-image:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1100&q=82')}
+#deliverables .grid>.tile:nth-child(4){--tile-image:url('https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1100&q=82')}
+#deliverables .grid>.tile:nth-child(5){--tile-image:url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1100&q=82')}
+#deliverables .grid>.tile:nth-child(6){--tile-image:url('https://images.unsplash.com/photo-1497366811353-6870744d04b2?auto=format&fit=crop&w=1100&q=82')}
+</style>
 <section class="section" id="consultancy-expertise"><div class="intro"><div class="kicker">Technical consultancy</div><h2>Independent façade expertise, from assessment to handover.</h2><p class="muted">Practical technical support for façade, glazing and architectural aluminium works. The scope is agreed project by project, with recommendations grounded in site conditions, available drawings and specified performance requirements.</p></div><div class="grid">
 <div class="tile"><div class="num">01</div><h3>Façade assessment & inspection</h3><p>Site surveys, condition reviews and structured inspection of façade and glazing installations.</p></div>
 <div class="tile"><div class="num">02</div><h3>Quality audits</h3><p>Workmanship and installation checks against approved drawings, specifications and agreed quality criteria.</p></div>
