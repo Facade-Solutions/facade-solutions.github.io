@@ -181,3 +181,11 @@
 .quick-qr-badge-wa{background:#18a957;color:#fff}
 .quick-qr-badge-web{background:#123b52;color:#fff}
 @media(max-width:760px){.quick-qr-badge{width:19px;height:19px;right:0;bottom:0}.quick-qr-badge svg{width:12px;height:12px}}
+
+
+/* Contact logos appear before their labels */
+.quick-label-icon{display:inline-grid;place-items:center;vertical-align:middle;width:18px;height:18px;margin-right:5px;border-radius:50%;color:#fff}
+.quick-label-icon svg{display:block;width:12px;height:12px}
+.quick-label-icon-wa{background:#18a957}
+.quick-label-icon-web{background:#123b52}
+@media(max-width:760px){.quick-label-icon{width:15px;height:15px;margin-right:3px}.quick-label-icon svg{width:10px;height:10px}}
