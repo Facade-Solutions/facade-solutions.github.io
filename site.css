@@ -189,3 +189,15 @@
 .quick-label-icon-wa{background:#18a957}
 .quick-label-icon-web{background:#123b52}
 @media(max-width:760px){.quick-label-icon{width:15px;height:15px;margin-right:3px}.quick-label-icon svg{width:10px;height:10px}}
+
+
+/* Compact the contact cards so labels sit in proportion to the QR codes */
+.quick-contact-dock{width:154px;gap:7px}
+.quick-contact-item{gap:7px;padding:6px;border-radius:7px}
+.quick-qr{flex-basis:58px;width:58px;height:58px}
+.quick-qr img{width:49px;height:49px}
+.quick-contact-label b{font-size:10px;line-height:1.15}
+.quick-contact-label small{font-size:8px;line-height:1.2;margin-top:2px}
+.quick-label-icon{width:15px;height:15px;margin-right:3px}
+.quick-label-icon svg{width:10px;height:10px}
+@media(max-width:760px){.quick-contact-dock{width:auto}.quick-contact-item{gap:3px;padding:6px}.quick-qr{width:52px;height:52px;flex-basis:52px}.quick-qr img{width:44px;height:44px}.quick-contact-label b{font-size:10px}.quick-contact-label small{font-size:8px;margin-top:1px}.quick-label-icon{width:15px;height:15px;margin-right:3px}.quick-label-icon svg{width:10px;height:10px}}
