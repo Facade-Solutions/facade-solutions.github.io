@@ -146,3 +146,10 @@
 .footer-wa-qr{display:block;width:42px;height:42px;padding:2px;border-radius:4px;background:#fff;object-fit:contain}
 .footer-wa-label{font-size:11px;color:#c0d1d5}
 .footer a.footer-whatsapp:hover .footer-wa-label{color:#fff;text-decoration:underline}
+
+/* Replaceable brand logo in the top-right of the site header */
+.header-logo-slot{display:flex;align-items:center;justify-content:center;flex:0 0 auto;margin-left:8px;padding:3px;border:1px solid #dce5e5;border-radius:7px;background:#fff}
+.header-logo-slot img{display:block;width:112px;height:48px;object-fit:contain}
+@media(max-width:1050px){.header-logo-slot img{width:88px;height:42px}}
+@media(max-width:760px){.header-logo-slot{position:absolute;right:78px;top:13px;margin:0;padding:2px}.header-logo-slot img{width:76px;height:38px}.header-inner{position:relative;padding-right:0}}
+@media(max-width:360px){.header-logo-slot{right:70px}.header-logo-slot img{width:65px;height:34px}}
