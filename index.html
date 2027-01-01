@@ -831,32 +831,38 @@ function applyTechnicalScript(value,lang){
  },value);
 }
 function setLanguage(lang){
- const selected=t[lang]?lang:"en",d=t[selected];
+ const selected=Object.prototype.hasOwnProperty.call(t,lang)?lang:"en";
+ const d=t[selected];
  document.documentElement.lang=selected;
- const reverse=new Map();
- Object.keys(t.en).forEach(key=>{
-  if(typeof t.en[key]==="string"&&d[key])reverse.set(t.en[key],d[key]);
- });
- document.querySelectorAll("body *").forEach(el=>{
-  if(el.children.length!==0||el.closest("script,style"))return;
-  if(!el.hasAttribute("data-l10n-en"))el.setAttribute("data-l10n-en",el.textContent);
-  const original=el.getAttribute("data-l10n-en");
-  let translated=reverse.has(original.trim())?reverse.get(original.trim()):original;
-  if(selected!=="en")translated=applyTechnicalScript(translated,selected);
-  el.textContent=translated;
- });
  document.querySelectorAll("[data-i]").forEach(el=>{
   const key=el.getAttribute("data-i");
-  if(d[key]&&el.children.length===0){
-   let translated=d[key];
-   if(selected!=="en")translated=applyTechnicalScript(translated,selected);
+  if(Object.prototype.hasOwnProperty.call(d,key)){
+   const translated=selected==="en"?d[key]:applyTechnicalScript(d[key],selected);
    el.textContent=translated;
   }
  });
- const languageControl=document.getElementById("language");
- if(languageControl)languageControl.value=selected;
+ document.querySelectorAll("body *").forEach(el=>{
+  if(el.children.length!==0||el.closest("script,style")||el.hasAttribute("data-i"))return;
+  if(!el.hasAttribute("data-l10n-en"))el.setAttribute("data-l10n-en",el.textContent.trim());
+  const original=el.getAttribute("data-l10n-en");
+  const translated=selected==="en"?original:applyTechnicalScript(original,selected);
+  el.textContent=translated;
+ });
+ const selector=document.getElementById("language");
+ if(selector)selector.value=selected;
 }
-document.getElementById("language").addEventListener("change",e=>setLanguage(e.target.value));document.querySelectorAll("[data-brand-lang]").forEach(b=>b.addEventListener("click",()=>{const lang=b.dataset.brandLang;document.getElementById("language").value=lang;setLanguage(lang)}));
+const languageSelector=document.getElementById("language");
+if(languageSelector){
+ languageSelector.addEventListener("change",e=>setLanguage(e.target.value));
+ languageSelector.addEventListener("input",e=>setLanguage(e.target.value));
+}
+document.querySelectorAll("[data-brand-lang]").forEach(button=>{
+ button.addEventListener("click",()=>{
+  const lang=button.getAttribute("data-brand-lang");
+  setLanguage(lang);
+ });
+});
+
 document.getElementById("year").textContent=new Date().getFullYear();
 document.getElementById("contactForm").addEventListener("submit",e=>{e.preventDefault();const to="facadesolutions4u@gmail.com";const subject=encodeURIComponent("Facade Solutions website enquiry");const body=encodeURIComponent("Name: "+document.getElementById("name").value+"\nEmail: "+document.getElementById("email").value+"\n\n"+document.getElementById("message").value);location.href="mailto:"+to+"?subject="+subject+"&body="+body;});
 </script>
