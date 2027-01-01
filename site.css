@@ -153,3 +153,12 @@
 @media(max-width:1050px){.header-logo-slot img{width:88px;height:42px}}
 @media(max-width:760px){.header-logo-slot{position:absolute;right:78px;top:13px;margin:0;padding:2px}.header-logo-slot img{width:76px;height:38px}.header-inner{position:relative;padding-right:0}}
 @media(max-width:360px){.header-logo-slot{right:70px}.header-logo-slot img{width:65px;height:34px}}
+
+
+/* Keep the replaceable brand mark compact and inside the existing white header banner */
+.header-inner{position:relative;padding-right:88px}
+.header-logo-slot{position:absolute;right:0;top:50%;transform:translateY(-50%);width:72px;height:42px;margin:0;padding:2px;overflow:hidden}
+.header-logo-slot img{display:block;width:100%;height:100%;object-fit:contain}
+@media(max-width:1050px){.header-inner{padding-right:78px}.header-logo-slot{width:66px;height:38px}}
+@media(max-width:760px){.header-inner{padding-right:0}.header-logo-slot{right:78px;top:13px;transform:none;width:76px;height:38px}}
+@media(max-width:360px){.header-logo-slot{right:70px;width:65px;height:34px}}
