@@ -46,3 +46,30 @@
 .top-qr .qr-frame{width:42px!important;height:42px!important;min-width:42px!important;max-width:42px!important}
 .top-qr .qr-frame img{width:36px!important;height:36px!important;max-width:36px!important;max-height:36px!important}
 }
+
+
+/* Refined aluminium-and-glass landing page finish */
+.topline{height:42px!important;min-height:42px!important;overflow:hidden!important;display:block!important;white-space:nowrap!important;padding:0!important;background:linear-gradient(105deg,#071b26,#183d4c 48%,#071b26)!important;border-bottom:1px solid #78939b}
+.ticker-track{height:42px;min-width:max-content;display:flex;align-items:center;gap:34px;padding-left:100%;animation:facadeTicker 32s linear infinite;color:#f4f8f9;font-size:12px;font-weight:900;letter-spacing:1.1px}
+.ticker-track strong{color:#fff;font-size:13px;font-weight:950;text-shadow:0 2px 5px #0009,0 0 12px #b6dce6aa}
+.ticker-track i{font-style:normal;color:#c6a46c;font-size:15px}
+@keyframes facadeTicker{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media(prefers-reduced-motion:reduce){.ticker-track{animation:none;padding-left:18px;justify-content:space-around;min-width:100%;gap:12px}}
+.landing-connect{padding:34px 0;background:linear-gradient(115deg,#e8eff1,#fff 52%,#dce8eb);border-bottom:1px solid #d2dfe2}
+.landing-connect-inner{display:flex;align-items:center;justify-content:space-between;gap:28px}
+.landing-connect-copy{max-width:480px}
+.landing-connect-copy .kicker{color:#557987}
+.landing-connect-copy h2{margin:5px 0 8px;font-size:clamp(23px,3vw,34px);line-height:1.12;color:#193744;text-shadow:0 2px 1px #fff,0 4px 9px #526c7733}
+.landing-connect-copy p{margin:0;color:#526a73;font-size:14px}
+.landing-qr-group{display:flex;gap:12px}
+.landing-qr-card{display:flex;align-items:center;gap:11px;padding:10px 14px;background:linear-gradient(145deg,#fff,#edf3f4);border:1px solid #c9d7da;border-radius:8px;box-shadow:0 7px 18px #18374418, inset 0 1px 0 #fff;text-decoration:none;min-width:205px}
+.landing-qr-card img{width:66px;height:66px;object-fit:contain;background:white;padding:3px;border:1px solid #d5e0e2;border-radius:4px}
+.landing-qr-card b{display:block;font-size:13px;color:#183744}
+.landing-qr-card small{display:block;font-size:10px;line-height:1.35;color:#617780}
+.hero h1{font-family:"Arial", "Helvetica Neue",sans-serif;font-weight:950;letter-spacing:-2.5px;color:#f7fbfc;text-shadow:0 2px 0 #8faab2,0 4px 0 #587681,0 7px 12px #0009,0 0 22px #c9e4eb38}
+.hero h1 span{color:#c9e0e5;background:linear-gradient(180deg,#fff 0%,#d7e8ec 38%,#91adb6 72%,#f4fafb 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 3px 2px #0008) drop-shadow(0 9px 10px #0005)}
+.section h2,.page-hero h1{letter-spacing:-.8px;text-shadow:0 1px 0 #fff,0 3px 7px #102b3a18}
+.brand span{background:linear-gradient(180deg,#fff 0%,#dce5e8 32%,#8da3aa 58%,#f8fbfc 76%,#718890 100%);background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 1px #102b3a44)}
+.brand b{-webkit-text-fill-color:var(--orange);filter:drop-shadow(0 2px 1px #102b3a35)}
+@media(max-width:760px){.topline{height:38px!important;min-height:38px!important}.ticker-track{height:38px;font-size:10px;gap:22px}.ticker-track strong{font-size:11px}.landing-connect-inner{align-items:flex-start;flex-direction:column}.landing-qr-group{width:100%;flex-wrap:wrap}.landing-qr-card{flex:1 1 190px;min-width:0}}
+@media(max-width:500px){.landing-qr-card{padding:8px;gap:8px}.landing-qr-card img{width:56px;height:56px}.hero h1{letter-spacing:-1.2px}}
